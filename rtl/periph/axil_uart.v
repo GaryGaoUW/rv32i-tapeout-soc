@@ -9,14 +9,32 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: AXI4-Lite slave UART ("axil" = AXI4-Lite)
-//              Registers table:  0x00: tx_data  R
-//                                0x04: rx_data  R
-//                                0x08: stat     R
-//                                0x0C: ctrl     W
-//                                0x10: div      W
+// Description: AXI4-Lite slave UART ("axil" = AXI4-Lite), 8E1 frame
+//              Registers (byte offset; only byte 0 is used except DIV):
+//                0x00 RX_DATA  RO  head of RX FIFO, a read pops it
+//                0x04 TX_DATA  WO  push into TX FIFO (dropped when full)
+//                0x08 STAT     RO  status, error bits clear on read
+//                0x0C CTRL     WO  commands and interrupt enable
+//                0x10 DIV      RW  system clocks per bit, reset DEFAULT_DIV
+//
+//              STAT bits:
+//                [0] rx_valid    RX FIFO not empty
+//                [1] rx_full     RX FIFO full
+//                [2] tx_empty    TX FIFO empty (1 after reset)
+//                [3] tx_full     TX FIFO full
+//                [4] irq_en      copy of CTRL[4]
+//                [5] rx_overrun  byte received while RX FIFO full  (clear on read)
+//                [6] frame_err   stop bit was 0                    (clear on read)
+//                [7] parity_err  even parity mismatch              (clear on read)
+//                [8] tx_drop     TX_DATA written while TX FIFO full (clear on read)
+//                [9] break       line held low for a whole frame   (clear on read)
+//
+//              CTRL bits:
+//                [0] clr_tx      write 1: empty TX FIFO (one-cycle pulse, not stored)
+//                [1] clr_rx      write 1: empty RX FIFO (one-cycle pulse, not stored)
+//                [4] irq_en      stored; irq_o = irq_en && rx_valid (level)
 // 
-// Dependencies: 
+// Dependencies: sync_fifo
 // 
 // Revision:
 // Revision 0.01 - File Created
@@ -26,6 +44,7 @@
 
 
 module axil_uart #(
+    parameter DATA_WIDTH = 8,
     parameter TX_DEPTH = 16,
     parameter RX_DEPTH = 8,
     parameter DEFAULT_DIV = 217
@@ -143,7 +162,6 @@ module axil_uart #(
     wire wr_fire = aw_done && w_done;
 
     // Registers
-    reg [7:0] tx_data;
     wire [7:0] rx_data;
     wire [9:0] stat;
     reg [7:0] ctrl;
@@ -154,15 +172,11 @@ module axil_uart #(
 
     always @(posedge a_clk or negedge a_reset_n) begin
         if (!a_reset_n) begin
-            tx_data <= 8'h00;
+            // tx_data <= 8'h00;
             ctrl <= 8'h00;
-            div <= DEFAULT_DIV[15:0];
+            div  <= DEFAULT_DIV[15:0];
         end else if (wr_fire) begin
             case (wr_offset)
-                // Separate the sb over here instead in the else if
-                8'h04: begin
-                    if (s_axil_wstrb_i[0]) tx_data <= s_axil_wdata_i[7:0];
-                end
                 8'h0C: begin
                     if (s_axil_wstrb_i[0]) ctrl <= s_axil_wdata_i[7:0];
                 end
@@ -192,16 +206,44 @@ module axil_uart #(
         if (ar_done) s_axil_rdata_o <= rd_mux;
     end
 
+    wire tx_clear = wr_fire && (wr_offset == 8'h0C) && s_axil_wstrb_i[0] && s_axil_wdata_i[0];
+    wire tx_push_req = wr_fire && (wr_offset == 8'h04) && s_axil_wstrb_i[0];
+    wire tx_pop_req = 1'b0;  // place holder for now
+    wire [DATA_WIDTH-1:0] tx_pop_data;
+    wire tx_empty;
+    wire tx_full;
+
+    sync_fifo #(
+        .WIDTH(DATA_WIDTH),
+        .DEPTH(TX_DEPTH)
+    ) u_tx_sync_fifo (
+        .a_clk(a_clk),
+        .a_reset_n(a_reset_n),
+
+        .clear_i(tx_clear),
+        .push_req_i(tx_push_req),
+        .push_data_i(s_axil_wdata_i[7:0]),
+        .pop_req_i(tx_pop_req),
+        .pop_data_o(tx_pop_data),
+        .full_o(tx_full),
+        .empty_o(tx_empty)
+    );
+
+
+
+
+
+
+
     assign stat[0] = 1'b0;  // TO DO
     assign stat[1] = 1'b0;
-    assign stat[2] = 1'b1;
-    assign stat[3] = 1'b0;
+    assign stat[2] = tx_empty;
+    assign stat[3] = tx_full;
     assign stat[4] = ctrl[4];  // Interrupt enable
     assign stat[5] = 1'b0;
     assign stat[6] = 1'b0;
     assign stat[7] = 1'b0;
     assign stat[8] = 1'b0;
     assign stat[9] = 1'b0;
-
 
 endmodule
