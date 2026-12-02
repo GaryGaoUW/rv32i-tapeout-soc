@@ -142,12 +142,13 @@ module axil_uart #(
 
     // Stage 3: Combinational logic to determine outputs
 
-    // Read priority over write, to prevent miss read data (FIFO is full)
+    // Frist time read has higher priority over write, to prevent miss read data (FIFO is full)
+    // Afterward round robin decides read/write
     assign s_axil_awready_o = (state == s_idle) && s_axil_awvalid_i && s_axil_wvalid_i && !s_axil_arready_o;
     assign s_axil_wready_o = (state == s_idle) && s_axil_wvalid_i && s_axil_awvalid_i && !s_axil_arready_o;
-
     assign s_axil_bvalid_o = (state == s_write_resp);
-    assign s_axil_arready_o = (state == s_idle) && s_axil_arvalid_i;
+
+    assign s_axil_arready_o = (state == s_idle) && s_axil_arvalid_i && !(wr_turn && s_axil_awvalid_i && s_axil_wvalid_i);
     assign s_axil_rvalid_o = (state == s_read_resp);
 
     assign s_axil_rresp_o = 2'b00;
@@ -161,13 +162,25 @@ module axil_uart #(
     };
     wire wr_fire = aw_done && w_done;
 
-    // Registers
-    wire [7:0] rx_data;
-    wire [9:0] stat;
-    reg [7:0] ctrl;
-    reg [15:0] div;
+    // Round Robin for Axil read/write
+    reg wr_turn;
+    always @(posedge a_clk or negedge a_reset_n) begin
+        if (!a_reset_n) begin
+            wr_turn <= 1'b0;
+        end else if (ar_done && s_axil_awvalid_i && s_axil_wvalid_i) begin
+            wr_turn <= 1'b1;
+        end else if (wr_fire) begin
+            wr_turn <= 1'b0;
+        end
+    end
 
-    // Debug
+    // Registers
+    wire [ 7:0] rx_data;
+    wire [ 9:0] stat;
+    reg  [ 7:0] ctrl;
+    reg  [15:0] div;
+
+    // place holder
     assign rx_data = 8'h0;
 
     always @(posedge a_clk or negedge a_reset_n) begin
