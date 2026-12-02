@@ -1,4 +1,4 @@
-**Status: 🚧 IN PROGRESS — Stage 1 of 5 done**
+**Status: 🚧 IN PROGRESS — Stage 2 of 5 done**
 
 **2026-11-23** — An AXI4-Lite UART slave (8E1, TX/RX FIFOs, error flags) that the core can use to print over a serial line.
 
@@ -12,7 +12,7 @@ flowchart LR
 | Stage | Goal | Status |
 |---|---|---|
 | A | AXI front end + register read/write | ✅ |
-| B | TX FIFO (`sync_fifo`) | ⏳ |
+| B | TX FIFO (`sync_fifo`) | ✅ |
 | C | Transmitter | ⏳ |
 | D | Receiver + RX FIFO | ⏳ |
 | E | Error flags | ⏳ |
@@ -41,3 +41,19 @@ Connected the TX FIFO (TX_DATA write pushes, CTRL bit 0 clears for one cycle, ST
 
 Result: PASS=10 FAIL=1 — [full log](logs/2026-12-01_1932_tx-fifo-stress.log)
 Commit: uncommitted (on top of 8d7c8b2)
+
+### 2026-12-01 20:24 — Read/write arbitration fix
+
+Replaced fixed read priority with a one-bit turn flag: it is set when a read wins while AW and W are both waiting, cleared when a write is accepted, and only blocks AR while a write is actually waiting. The first attempts updated the flag from valid levels instead of handshakes, so it flipped during the response states; that starved writes, starved a single read behind a write burst, and deadlocked a read-only burst (`test_read_flood_alone`, `test_write_flood_one_read` added). One attempt fed `awready` back into `arready` and Verilator reported `UNOPTFLAT` (combinational loop); `arready` now depends only on input valids and registers. TX FIFO stage complete.
+
+```mermaid
+flowchart LR
+    V[arvalid / awvalid / wvalid] --> AR[arready]
+    T[state, wr_turn] --> AR
+    AR --> AW[awready / wready]
+    ARD[ar_done and write waiting] -->|set| T
+    WF[wr_fire] -->|clear| T
+```
+
+Result: PASS=13 FAIL=0 — [full log](logs/2026-12-01_2024_write-starvation-fix.log) (intermediate failing attempts: log not kept)
+Commit: uncommitted
