@@ -10,11 +10,13 @@ Run from repo root:
     make -C verif/cocotb/axil_uart
 """
 
+import random
 from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ReadOnly, RisingEdge
+from cocotb.triggers import ReadOnly, RisingEdge, with_timeout
+from cocotb.utils import get_sim_time
 from cocotbext.axi import AxiLiteBus, AxiLiteMaster
 
 # Must match the parameters used in the build below.
@@ -162,6 +164,189 @@ async def test_div_rw(dut):
     assert val == 0xAB34, f"DIV high byte should be 0xAB, got {val:#x}"
 
 
+# -----------------------------------------------------------------------------
+# Block B tests: TX FIFO (your turn). Remove skip=True when you write the body.
+# No transmitter yet, so nothing pops the FIFO: every byte written stays inside.
+# -----------------------------------------------------------------------------
+@cocotb.test()
+async def test_tx_fifo_full(dut):
+    """
+    Block B: write TX_DEPTH bytes to TX_DATA; STAT must show TX_FULL=1, TX_EMPTY=0.
+    Then write one more byte: the bus must still finish (no hang), TX_FULL stays 1.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    for i in range (TX_DEPTH):
+        await tb.write8(TX_DATA, i)
+
+    stat = await tb.read32(STAT)
+    assert stat & STAT_TX_FULL, f"TX full, STAT={stat:#x}"
+    assert not (stat & STAT_TX_EMPTY), f"EMPTY={stat:#x}"
+
+    print("After another write to TX")
+    await tb.write8(TX_DATA, 0xFF)
+    stat = await tb.read32(STAT)
+    assert stat & STAT_TX_FULL, f"TX full + 1 write, STAT={stat:#x}"
+    assert not (stat & STAT_TX_EMPTY), f"EMPTY={stat:#x}"
+
+
+@cocotb.test()
+async def test_tx_clear(dut):
+    """
+    Block B: write a few bytes, then write CTRL_CLR_TX to CTRL;
+    STAT must show TX_EMPTY=1, TX_FULL=0.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    for i in range(3):
+        await tb.write8(TX_DATA, i+11)
+
+    await tb.write32(CTRL, CTRL_CLR_TX)
+    stat = await tb.read32(STAT)
+    assert stat & STAT_TX_EMPTY, f"TX empty, STAT={stat:#x}"
+    assert not (stat & STAT_TX_FULL), f"TX full, STAT={stat:#x}"
+
+
+@cocotb.test()
+async def test_tx_push_not_clear(dut):
+    """
+    Block B regression: write 0x48 ('H', bit 3 = 1) to TX_DATA;
+    STAT must show TX_EMPTY=0 (a data byte must never clear the FIFO).
+    """
+    tb = TB(dut)
+    await tb.reset()
+    await tb.write8(TX_DATA, 0x48)
+    stat = await tb.read32(STAT)
+    assert not (stat & STAT_TX_EMPTY), f"TX not empty, STAT={stat:#x}"
+
+
+# =============================================================================
+# Block B edge-case and stress tests. Each one stays as a regression test.
+# =============================================================================
+def random_pause(seed, p=0.5):
+    """Endless pause pattern: True (stall this cycle) with probability p."""
+    rng = random.Random(seed)
+    while True:
+        yield rng.random() < p
+
+
+@cocotb.test()
+async def test_wstrb_wrong_lane(dut):
+    """
+    A1: write the right register, wrong byte lane.
+    clr_tx bit sits in byte 1 (CTRL+1) and a data byte goes to TX_DATA+1.
+    Neither may touch the TX FIFO.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    await tb.write8(TX_DATA, 0x41)
+    await tb.write8(CTRL + 1, 0x01)  # wstrb=0010, wdata[8]=1, wdata[0]=0
+    stat = await tb.read32(STAT)
+    assert not (stat & STAT_TX_EMPTY), f"CTRL byte-1 write cleared TX FIFO, STAT={stat:#x}"
+
+    await tb.write32(CTRL, CTRL_CLR_TX)
+    await tb.write8(TX_DATA + 1, 0x42)  # wstrb=0010: byte 0 not written
+    stat = await tb.read32(STAT)
+    assert stat & STAT_TX_EMPTY, f"TX_DATA byte-1 write pushed a byte, STAT={stat:#x}"
+
+
+@cocotb.test()
+async def test_ctrl_combo(dut):
+    """
+    A2: one CTRL write = clr_tx + irq_en (0x11). Both must take effect.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    for i in range(5):
+        await tb.write8(TX_DATA, i)
+    await tb.write32(CTRL, CTRL_CLR_TX | CTRL_IRQ_EN)
+    stat = await tb.read32(STAT)
+    assert stat & STAT_TX_EMPTY, f"clr_tx lost in combo write, STAT={stat:#x}"
+    assert stat & STAT_IRQ_EN, f"irq_en lost in combo write, STAT={stat:#x}"
+
+
+@cocotb.test()
+async def test_clear_then_refill(dut):
+    """
+    A3: overflow, clear, then refill to exactly full again.
+    Stale pointers or a stuck full flag would show up here.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    for rnd in range(3):
+        for i in range(TX_DEPTH + 3):  # 3 extra bytes hit a full FIFO
+            await tb.write8(TX_DATA, i)
+        stat = await tb.read32(STAT)
+        assert stat & STAT_TX_FULL, f"round {rnd}: not full, STAT={stat:#x}"
+        await tb.write32(CTRL, CTRL_CLR_TX)
+        stat = await tb.read32(STAT)
+        assert stat & STAT_TX_EMPTY, f"round {rnd}: not empty after clear, STAT={stat:#x}"
+
+        for i in range(TX_DEPTH - 1):
+            await tb.write8(TX_DATA, i)
+        stat = await tb.read32(STAT)
+        assert not (stat & STAT_TX_FULL), f"round {rnd}: full one byte early, STAT={stat:#x}"
+        await tb.write32(CTRL, CTRL_CLR_TX)
+
+
+@cocotb.test()
+async def test_random_backpressure(dut):
+    """
+    A4: every channel stalls at random (VALID late on AW/W/AR, READY late on B/R),
+    so AW and W arrive in any order and responses are held back.
+    A Python model counts FIFO occupancy; STAT must match it after every step.
+    """
+    tb = TB(dut)
+    for ch, seed in zip(["aw", "w", "ar", "b", "r"], range(5)):
+        tb.set_pause(ch, random_pause(seed))
+    await tb.reset()
+
+    rng = random.Random(42)
+    count = 0
+    for step in range(300):
+        op = rng.choice(["push", "push", "push", "clear", "div"])
+        if op == "push":
+            await tb.write8(TX_DATA, rng.randrange(256))
+            count = min(count + 1, TX_DEPTH)
+        elif op == "clear":
+            await tb.write32(CTRL, CTRL_CLR_TX)
+            count = 0
+        else:
+            await tb.write8(DIV, rng.randrange(1, 256))
+
+        stat = await tb.read32(STAT)
+        assert bool(stat & STAT_TX_EMPTY) == (count == 0), f"step {step}: count={count} STAT={stat:#x}"
+        assert bool(stat & STAT_TX_FULL) == (count == TX_DEPTH), f"step {step}: count={count} STAT={stat:#x}"
+
+
+@cocotb.test()
+async def test_write_starvation(dut):
+    """
+    A5: a flood of reads with AR always valid (several reads outstanding),
+    plus one write issued at the same time.
+    Spec: 'read has priority; a conflicting write waits a cycle'.
+    The write must finish within a bounded time, not after the whole flood.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    reads = [cocotb.start_soon(tb.read32(STAT)) for _ in range(40)]
+    await RisingEdge(dut.clk)
+
+    t0 = get_sim_time("ns")
+    await with_timeout(tb.write32(DIV, 0x55), 5000, "ns")
+    waited = (get_sim_time("ns") - t0) / 10  # 10 ns clock
+
+    for r in reads:
+        await r
+    assert waited <= 10, f"write starved for {waited:.0f} cycles behind a read flood"
+
+
 # =============================================================================
 # pytest entry point: builds the RTL with Verilator and runs the tests above
 # =============================================================================
@@ -174,6 +359,7 @@ def test_axil_uart_runner():
     runner = get_runner("verilator")
     runner.build(
         sources=[
+            repo / "rtl/periph/sync_fifo.v",
             repo / "rtl/periph/axil_uart.v",
             here / "tb_axil_uart.v",
         ],
