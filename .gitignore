@@ -16,3 +16,6 @@ obj_dir/
 
 # OS / editor
 .DS_Store
+
+# Kiro IDE
+.kiro/
