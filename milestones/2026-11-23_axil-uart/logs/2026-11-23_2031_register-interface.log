@@ -1,0 +1,251 @@
+# date:    2026-11-23 20:31 (re-run on 2026-12-01 from commit 1735f7c; original output not kept)
+# command: make -C verif/cocotb/axil_uart
+# commit:  1735f7c
+# result:  TESTS=3 PASS=3 FAIL=0 SKIP=0
+
+../../../.venv/bin/python -m pytest -v -s test_axil_uart.py
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/j1/s6yt31ts1js5dnq9knlxh6pw0000gn/T/tmp.bFBhxHfRRf/wt/verif/cocotb/axil_uart
+collecting ... collected 1 item
+
+test_axil_uart.py::test_axil_uart_runner - V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701
+- Verilator: Built from 0.064 MB sources in 3 modules, into 0.111 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 0.038 s (elab=0.007, cvt=0.016, bld=0.000); cpu 0.024 s on 1 threads; allocated 11.312 MB
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -Os  -c -o verilator.o /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o verilated.o /opt/homebrew/Cellar/verilator/5.050/share/verilator/include/verilated.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o verilated_dpi.o /opt/homebrew/Cellar/verilator/5.050/share/verilator/include/verilated_dpi.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o verilated_vpi.o /opt/homebrew/Cellar/verilator/5.050/share/verilator/include/verilated_vpi.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o verilated_vcd_c.o /opt/homebrew/Cellar/verilator/5.050/share/verilator/include/verilated_vcd_c.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o verilated_threads.o /opt/homebrew/Cellar/verilator/5.050/share/verilator/include/verilated_threads.cpp
+python3 /opt/homebrew/Cellar/verilator/5.050/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop__Trace__0.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp Vtop__Trace__0__Slow.cpp Vtop__TraceDecls__0__Slow.cpp > Vtop__ALL.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unnecessary-virtual-specifier -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-vla-cxx-extension      -c -o Vtop__ALL.o Vtop__ALL.cpp
+c++  -Wl,-U,__Z15vl_time_stamp64v,-U,__Z13sc_time_stampv,-U,_vlog_startup_routines   -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_vcd_c.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotb/libs -L/Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -ldl   -o tb_axil_uart
+rm Vtop__ALL.verilator_deplist.tmp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.13.9 interpreter at /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.050 2026-07-01
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796171548
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_axil_uart.test_reset_idle (1/3)
+                                                            Smoke test: after reset, no READY/VALID is raised and uart_tx idles high.
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (write)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+     0.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:120: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.valid.setimmediatevalue(self._valid_init)
+     0.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:133: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          s.setimmediatevalue(v)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:115: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.ready.setimmediatevalue(self._ready_init)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           awaddr width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           awprot width: 3 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           awready width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           awvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           wdata width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           wready width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           wstrb width: 4 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           wvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           bready width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           bresp width: 2 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           bvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (read)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           araddr width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           arprot width: 3 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           arready width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           arvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           rdata width: 32 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           rready width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           rresp width: 2 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil           rvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+     0.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/reset.py:59: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(reset_signal)
+    50.00ns INFO     cocotb.regression                  test_axil_uart.test_reset_idle passed
+    50.00ns INFO     cocotb.regression                  running test_axil_uart.test_stat_after_reset (2/3)
+                                                            Block A: read STAT right after reset; STAT_TX_EMPTY must be 1.
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (write)
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           awaddr width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           awprot width: 3 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           awready width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           awvalid width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           wdata width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           wready width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           wstrb width: 4 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           wvalid width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           bready width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           bresp width: 2 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           bvalid width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (read)
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           araddr width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           arprot width: 3 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           arready width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           arvalid width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           rdata width: 32 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           rready width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           rresp width: 2 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil           rvalid width: 1 bits
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:156: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._run_cr.kill()
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:214: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._process_write_cr.kill()
+    50.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:217: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._process_write_resp_cr.kill()
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+    50.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:466: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._process_read_cr.kill()
+    50.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:469: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._process_read_resp_cr.kill()
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   100.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   110.00ns INFO     cocotb.tb_axil_uart.s_axil         Read start addr: 0x00000008 prot: 2 length: 4
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Read complete addr: 0x00000008 prot: 2 resp: 0 data: 04 00 00 00
+   140.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:572: DeprecationWarning: The data field will be removed in a future release.
+                                                          cmd.event.set(read_resp)
+   140.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:457: DeprecationWarning: The data field will be removed in a future release.
+                                                          return event.data
+   140.00ns INFO     cocotb.regression                  test_axil_uart.test_stat_after_reset passed
+   140.00ns INFO     cocotb.regression                  running test_axil_uart.test_div_rw (3/3)
+                                                            Block A: DIV reads DEFAULT_DIV after reset; a full-word write reads back;
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (write)
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           awaddr width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           awprot width: 3 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           awready width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           awvalid width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           wdata width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           wready width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           wstrb width: 4 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           wvalid width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           bready width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           bresp width: 2 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           bvalid width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master (read)
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         cocotbext-axi version 0.1.28
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Copyright (c) 2020-2025 Alex Forencich
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         https://github.com/alexforencich/cocotbext-axi
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master configuration:
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Address width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Byte size: 8 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           Data width: 32 bits (4 bytes)
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         AXI lite master signals:
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           araddr width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           arprot width: 3 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           arready width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           arvalid width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           rdata width: 32 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           rready width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           rresp width: 2 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil           rvalid width: 1 bits
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   140.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   190.00ns INFO     cocotb.tb_axil_uart.s_axil         Reset de-asserted
+   200.00ns INFO     cocotb.tb_axil_uart.s_axil         Read start addr: 0x00000010 prot: 2 length: 4
+   230.00ns INFO     cocotb.tb_axil_uart.s_axil         Read complete addr: 0x00000010 prot: 2 resp: 0 data: 08 00 00 00
+   230.00ns INFO     cocotb.tb_axil_uart.s_axil         Write start addr: 0x00000010 prot: 2 data: 34 12 00 00
+   260.00ns INFO     cocotb.tb_axil_uart.s_axil         Write complete addr: 0x00000010 prot: 2 resp: 0 length: 4
+   260.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:336: DeprecationWarning: The data field will be removed in a future release.
+                                                          cmd.event.set(write_resp)
+   260.00ns WARNING  py.warnings                        /Users/garygao/Code/FPGA/rv32i-tapeout-soc/.venv/lib/python3.13/site-packages/cocotbext/axi/axil_master.py:205: DeprecationWarning: The data field will be removed in a future release.
+                                                          return event.data
+   260.00ns INFO     cocotb.tb_axil_uart.s_axil         Read start addr: 0x00000010 prot: 2 length: 4
+   290.00ns INFO     cocotb.tb_axil_uart.s_axil         Read complete addr: 0x00000010 prot: 2 resp: 0 data: 34 12 00 00
+   290.00ns INFO     cocotb.tb_axil_uart.s_axil         Write start addr: 0x00000011 prot: 2 data: ab
+   320.00ns INFO     cocotb.tb_axil_uart.s_axil         Write complete addr: 0x00000011 prot: 2 resp: 0 length: 1
+   320.00ns INFO     cocotb.tb_axil_uart.s_axil         Read start addr: 0x00000010 prot: 2 length: 4
+   350.00ns INFO     cocotb.tb_axil_uart.s_axil         Read complete addr: 0x00000010 prot: 2 resp: 0 data: 34 ab 00 00
+   350.00ns INFO     cocotb.regression                  test_axil_uart.test_div_rw passed
+   350.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_axil_uart.test_reset_idle         PASS          50.00           0.00      14268.28  **
+                                                        ** test_axil_uart.test_stat_after_reset   PASS          90.00           0.00      27288.90  **
+                                                        ** test_axil_uart.test_div_rw             PASS         210.00           0.00      53407.95  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                        350.00           0.01      29754.24  **
+                                                        **********************************************************************************************
+- :0: Verilog $finish
+PASSED
+
+============================== 1 passed in 4.49s ===============================
