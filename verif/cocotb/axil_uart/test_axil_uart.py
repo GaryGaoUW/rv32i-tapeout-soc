@@ -347,6 +347,41 @@ async def test_write_starvation(dut):
     assert waited <= 10, f"write starved for {waited:.0f} cycles behind a read flood"
 
 
+@cocotb.test()
+async def test_read_flood_alone(dut):
+    """
+    A burst of reads with AR held valid and no write at all.
+    Every read must complete; arbitration must never block AR when no write waits.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    reads = [cocotb.start_soon(tb.read32(STAT)) for _ in range(40)]
+    for r in reads:
+        await with_timeout(r, 5000, "ns")
+
+
+@cocotb.test()
+async def test_write_flood_one_read(dut):
+    """
+    The mirror of test_write_starvation: a burst of writes plus one read.
+    The read must also finish within a bounded time.
+    """
+    tb = TB(dut)
+    await tb.reset()
+
+    writes = [cocotb.start_soon(tb.write8(DIV, i)) for i in range(40)]
+    await RisingEdge(dut.clk)
+
+    t0 = get_sim_time("ns")
+    await with_timeout(tb.read32(STAT), 5000, "ns")
+    waited = (get_sim_time("ns") - t0) / 10
+
+    for w in writes:
+        await w
+    assert waited <= 10, f"read starved for {waited:.0f} cycles behind a write flood"
+
+
 # =============================================================================
 # pytest entry point: builds the RTL with Verilator and runs the tests above
 # =============================================================================
